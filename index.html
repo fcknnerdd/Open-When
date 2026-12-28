@@ -8,9 +8,6 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Tone.js untuk efek suara / ambient lembut tanpa file eksternal -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-
   <!-- Google Fonts: Playfair Display, Caveat & Quicksand -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,9 +37,6 @@
   </script>
 
   <style>
-    /* =====================================================================
-       GAYA DASAR & NUANSA SCRAPBOOK HANGAT
-       ===================================================================== */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -61,7 +55,6 @@
       min-height: 100vh;
     }
 
-    /* Partikel Hati & Kelopak Melayang di Background */
     .floating-particle {
       position: fixed;
       pointer-events: none;
@@ -72,23 +65,12 @@
     }
 
     @keyframes floatUp {
-      0% {
-        transform: translateY(105vh) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.48;
-      }
-      88% {
-        opacity: 0.45;
-      }
-      100% {
-        transform: translateY(-12vh) rotate(360deg) scale(1.1);
-        opacity: 0;
-      }
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
+      12% { opacity: 0.48; }
+      88% { opacity: 0.45; }
+      100% { transform: translateY(-12vh) rotate(360deg) scale(1.1); opacity: 0; }
     }
 
-    /* Kartu Amplop / Polaroid dengan Efek Hover Lift & Miring Lembut */
     .envelope-card {
       position: relative;
       background: linear-gradient(145deg, #FFFDFB 0%, #FFF3EC 100%);
@@ -113,7 +95,6 @@
       transform: translateY(-8px) rotate(1.2deg);
     }
 
-    /* Segel Lilin (Wax Seal) */
     .wax-seal {
       background: radial-gradient(circle at 30% 30%, #E2979F, #C97B84 65%, #9B4E58);
       box-shadow:
@@ -121,7 +102,15 @@
         inset 0 1px 3px rgba(255, 255, 255, 0.45);
     }
 
-    /* Garis Washi Tape di Atas Polaroid */
+    .spin-slow {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     .washi-tape {
       background: rgba(244, 194, 194, 0.65);
       border-left: 2px dotted rgba(255, 255, 255, 0.7);
@@ -129,10 +118,7 @@
       box-shadow: 0 2px 6px rgba(74, 53, 49, 0.08);
     }
 
-    /* Animasi Modal Reveal (Scale + Flip Lembut) */
-    .modal-backdrop {
-      transition: opacity 0.3s ease;
-    }
+    .modal-backdrop { transition: opacity 0.3s ease; }
 
     .modal-panel {
       transform-origin: center top;
@@ -140,17 +126,10 @@
     }
 
     @keyframes modalReveal {
-      0% {
-        opacity: 0;
-        transform: perspective(900px) rotateX(-12deg) scale(0.92) translateY(20px);
-      }
-      100% {
-        opacity: 1;
-        transform: perspective(900px) rotateX(0deg) scale(1) translateY(0);
-      }
+      0% { opacity: 0; transform: perspective(900px) rotateX(-12deg) scale(0.92) translateY(20px); }
+      100% { opacity: 1; transform: perspective(900px) rotateX(0deg) scale(1) translateY(0); }
     }
 
-    /* Animasi Burst Hati (Peluk Virtual & Tombol Maafin) */
     .burst-heart {
       position: fixed;
       pointer-events: none;
@@ -160,20 +139,11 @@
     }
 
     @keyframes burstMove {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.5);
-      }
-      60% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
-      }
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+      60% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot)); }
     }
 
-    /* Waveform Voice Note Animasi */
     .wave-bar {
       width: 4px;
       border-radius: 999px;
@@ -190,20 +160,10 @@
       100% { height: 95%; opacity: 1; }
     }
 
-    /* Scrollbar halus di dalam modal */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #FFF3EC;
-      border-radius: 999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #E2B4B9;
-      border-radius: 999px;
-    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #FFF3EC; border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #E2B4B9; border-radius: 999px; }
 
-    /* Polaroid Frame */
     .polaroid {
       background: #FFFFFF;
       padding: 10px 10px 26px 10px;
@@ -212,7 +172,6 @@
       border: 1px solid rgba(212, 163, 115, 0.25);
     }
 
-    /* Tombol Utama Hangat */
     .btn-warm {
       background: linear-gradient(135deg, #C97B84 0%, #B86771 100%);
       color: #FFFDFB;
@@ -223,34 +182,27 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 20px rgba(201, 123, 132, 0.45);
     }
-    .btn-warm:active {
-      transform: translateY(0);
-    }
+    .btn-warm:active { transform: translateY(0); }
   </style>
 </head>
 <body class="relative pb-28">
 
+  <!-- AUDIO LAGU LATAR: IF - BREAD (LOOP OTOMATIS) -->
+  <!-- Pastikan file MP3 ditaruh di folder assets/if-bread.mp3 -->
+  <audio id="bg-music" src="assets/if-bread.mp3" loop preload="auto"></audio>
+
   <!-- Container Partikel Latar Belakang -->
   <div id="particles-container" aria-hidden="true"></div>
 
-  <!-- Toast Notifikasi Pengganti alert() -->
+  <!-- Toast Notifikasi -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-cocoa text-cream text-sm font-semibold shadow-xl border border-gold/40 transition-all">
-    Pesan tersimpan!
-  </div>
-
-  <!-- Tombol Toggle Mode Edit (Pojok Kanan Atas) -->
-  <div class="fixed top-4 right-4 z-40">
-    <button id="edit-mode-btn" onclick="toggleEditMode()"
-      class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-paper/90 backdrop-blur border border-gold/40 text-cocoa text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg hover:bg-white transition-all">
-      <span id="edit-mode-dot" class="w-2.5 h-2.5 rounded-full bg-gray-300 transition-colors"></span>
-      <span id="edit-mode-label">Mode Edit</span>
-    </button>
+    Peluk terkirim!
   </div>
 
   <!-- Header & Intro -->
-  <header class="relative z-10 max-w-4xl mx-auto px-5 pt-16 sm:pt-20 pb-8 text-center">
+  <header class="relative z-10 max-w-4xl mx-auto px-5 pt-14 sm:pt-20 pb-8 text-center">
     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush/40 border border-rose/30 text-roseDark text-xs font-bold tracking-wider uppercase mb-5 shadow-sm">
-      <span>🎵</span> Spesial buat penggemar lagu “If” – Bread
+      <span>❤️</span> Spesial buat My Bini Maharr <span>❤️</span>
     </div>
 
     <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-cocoa tracking-tight leading-tight">
@@ -258,48 +210,40 @@
     </h1>
 
     <p class="mt-4 max-w-2xl mx-auto text-cocoa/80 text-base sm:text-lg leading-relaxed font-medium">
-      Buat kamu yang paling manja &amp; paling aku sayang. Kapan pun kamu kangen, sedih, atau butuh dipeluk—buka kartu di bawah ini ya.
+      Buat kamu yang paling manja &amp; paling aku sayang. Kapan pun kamu kangen, sedih, atau butuh dipeluk, buka kartu di bawah ini ya.
     </p>
-
-    <!-- Banner Info Mode Edit (Muncul hanya saat Mode Edit aktif) -->
-    <div id="edit-mode-banner" class="hidden mt-5 max-w-xl mx-auto px-4 py-3 rounded-2xl bg-amber-50/90 border border-gold/50 text-cocoa text-xs sm:text-sm shadow-sm">
-      <strong>Mode Edit Aktif ✏️</strong><br />
-      Buka kartu mana pun untuk langsung mencoba upload <b>foto, video, atau voice note (.mp3/.m4a)</b> dari HP/laptopmu!
-      <span class="block mt-1 opacity-75">(Pratinjau tersimpan sementara di browser; untuk permanen, tinggal ganti URL di bagian <code>CARDS_DATA</code> pada kode.)</span>
-    </div>
-
-    <!-- Kutipan Lirik Manis -->
     <p class="mt-5 font-script text-2xl sm:text-3xl text-roseDark/90">
-      “If a picture paints a thousand words, then why can't I paint you...”
+      “If we are meant to be, we'll find our way, Sayang”
     </p>
   </header>
 
   <!-- Grid Kartu Amplop Interaktif -->
   <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-12">
     <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-      <!-- Kartu dirender secara otomatis dari CARDS_DATA oleh JavaScript -->
+      <!-- Kartu dirender otomatis dari CARDS_DATA -->
     </div>
   </main>
 
   <!-- Footer Kecil -->
   <footer class="relative z-10 text-center px-4 pb-8 text-xs sm:text-sm text-cocoa/60 font-medium">
-    Dibuat dengan penuh cinta &amp; rindu untuk kamu yang selalu pengen ditemenin. 💕
+    Made by full of love for my pretty lovely girl 💕
   </footer>
 
   <!-- Floating Mini Music Player Bar (Bawah) -->
   <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl">
     <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-full bg-paper/95 backdrop-blur-md border border-gold/40 shadow-[0_12px_30px_rgba(74,53,49,0.18)]">
       <div class="flex items-center gap-3 min-w-0">
-        <!-- Tombol Ambient Chime Lembut (Tone.js) -->
-        <button id="ambient-btn" onclick="toggleAmbientMusic()"
-          title="Putar/hentikan alunan lembut"
+        <!-- Tombol Play / Pause Lagu If - Bread -->
+        <button id="bg-music-btn" onclick="toggleBgMusic()"
+          title="Putar / Jeda lagu If - Bread"
           class="flex-shrink-0 w-10 h-10 rounded-full wax-seal text-cream flex items-center justify-center hover:scale-105 transition-transform">
-          <span id="ambient-icon">🎵</span>
+          <span id="bg-music-icon" class="text-base">▶</span>
         </button>
         <div class="min-w-0">
-          <p class="text-xs sm:text-sm font-bold text-cocoa truncate leading-tight">If — Bread</p>
-          <p id="ambient-status" class="text-[11px] text-roseDark font-medium truncate">
-            Lagu favorit kamu • Ketuk ikon untuk alunan lembut
+          <p class="text-xs sm:text-sm font-bold text-cocoa truncate leading-tight flex items-center gap-1.5">
+            <span>If — Bread</span>
+          </p>
+          <p id="bg-music-status" class="text-[11px] text-roseDark font-medium truncate">
           </p>
         </div>
       </div>
@@ -337,25 +281,14 @@
       </div>
 
       <!-- Konten Scrollable Modal -->
-      <div id="modal-body" class="custom-scroll overflow-y-auto px-5 sm:px-7 py-6 space-y-6 flex-1">
-        <!-- Diisi secara dinamis oleh JavaScript -->
-      </div>
+      <div id="modal-body" class="custom-scroll overflow-y-auto px-5 sm:px-7 py-6 space-y-6 flex-1"></div>
     </div>
   </div>
 
-  <!-- Hidden File Inputs untuk Mode Edit -->
-  <input type="file" id="hidden-media-input" class="hidden" accept="image/*,video/*" />
-  <input type="file" id="hidden-audio-input" class="hidden" accept="audio/*" />
-
   <script>
     /* =====================================================================
-       KONFIGURASI UTAMA (EDIT DI SINI NANTI!)
-       =====================================================================
-       Ganti URL foto, video, voice note (.mp3/.m4a), atau teks di bawah ini
-       sesuai kenangan kalian berdua.
-       - Kosongkan string '' untuk menampilkan placeholder Polaroid yang lucu.
-       - Untuk lagu Spotify/YouTube, sudah diarahkan ke "If - Bread" secara default.
-    */
+       KONFIGURASI UTAMA (MASUKKAN FILE MEDIA KAMU DI SINI)
+       ===================================================================== */
     const SPOTIFY_IF_URL = "https://open.spotify.com/search/If%20Bread";
     const YOUTUBE_IF_URL = "https://www.youtube.com/results?search_query=Bread+If";
 
@@ -369,17 +302,16 @@
         sealColor: "from-[#E2979F] to-[#B05E68]",
         greeting: "Hei sayangku...",
         message: [
-          "Kalau kamu buka kartu ini, berarti hari ini lagi berat banget buat kamu ya? Sini peluk dulu yang lama. Kamu nggak harus selalu kelihatan kuat terus di depan semua orang. Di depanku, kamu boleh banget capek, boleh nangis, boleh cerita semuanya tanpa perlu takut dihakimi.",
+          "Kalau kamu buka kartu ini, berarti hari ini lagi berat banget buat kamu ya? Sini peluk dulu yang lama. Kamu nggak harus selalu kelihatan kuat terus di depan semua orang. Aku tahu kamu anak pertama yang selalu harus tampil menjadi orang kuat. Aku tahu kamu banyak memasang badang kamu dan selalu merelakan keinginan kamu demi kebahagiaan orang lain. But it's over sayang, ada aku sekarang. Di depanku, kamu boleh banget capek, boleh nangis, boleh cerita semuanya tanpa perlu takut dihakimi. Kita jalani semuanya bareng-bareng terus yaa?",
           "Tarik napas pelan-pelan ya. Semua hal berat ini cuma sementara, dan kamu nggak pernah sendirian ngadepinnya. Aku selalu ada di sini, siap dengerin kamu ngeluh sepanjang malam sambil nemenin kamu sampai hatimu lebih tenang."
         ],
-        mediaType: "image", // 'image' atau 'video'
-        mediaUrl: "D:\Random\Open When\assets\foto1.jpeg",       // <-- Taruh link foto/meme lucu kalian di sini
-        mediaCaption: "[Taruh Foto Lucu Kita di Sini]",
+        mediaType: "image",
+        mediaUrl: "assets/foto1.jpeg",    // <-- Pastikan ada file assets/foto1.jpeg
         subCaption: "Buat sedikit ngurangin sedihmu hari ini 🥺",
         voiceNote: {
           title: "Voice Note Penyemangat dari Aku",
           duration: "0:42",
-          audioUrl: ""      // <-- Taruh link file .mp3 atau .m4a kamu di sini
+          audioUrl: ""                    // <-- Contoh: "assets/vn-sedih.mp3"
         },
         musicBtn: {
           label: "Putar Lagu Favorit Kamu: If - Bread",
@@ -396,68 +328,67 @@
         sealColor: "from-[#E8A598] to-[#C97B84]",
         greeting: "Aku juga lagi kangen kok!",
         message: [
-          "Sabar sebentar ya, manja-ku. Aku tahu rasanya nggak enak banget kalau lagi pengen nempel tapi kita masih kepisah jarak. Tahan sebentar ya, habis ini kita ketemu / call-an sampai kamu puas denger suaraku.",
-          "Jangan lupa kalau setiap aku lagi diem atau sibuk, di kepalaku tuh selalu ada kamu. Buat sementara, ambil peluk virtual sebanyak-banyaknya di bawah ini dulu ya!"
+          "Sabar sebentar ya, bocil clingy kuu. Aku tahu rasanya nggak enak banget kalau lagi pengen nempel tapi kita masih kepisah jarak dan kegiatan yang berbeda. Tahan sebentar ya, kita pasti akan ketemuu lagi, karena aku juga gabisa lama-lama ga sama kamu. Jangan beteinn akuu hufttt...",
+          "Kamu harus tau kalau setiap aku lagi kegiatan apapun itu, di kepalaku tuh selalu ada kamu. Untuk sementara, peluk-pelukin aku secara virtual duluu di tombol bawah ini sayangg wkwkwk"
         ],
         mediaType: "video",
-        mediaUrl: "",       // <-- Taruh link video pendek lucu (.mp4) kalian di sini
-        mediaCaption: "[Taruh Video Manja / Lucu Kita di Sini]",
+        mediaUrl: "",                     // <-- Contoh: "assets/video-kangen.mp4"
         subCaption: "Putar kalau kamu kangen lihat muka & tingkahku 🎥",
         hugCounter: true
       },
       {
         id: "overthinking",
         badge: "BUKA SAAT...",
-        title: "Pikiranmu lagi ramai & overthinking",
+        title: "Pikiranmu lagi overthinking",
         shortDesc: "Saat isi kepalamu mulai bikin skenario aneh-aneh sendiri.",
         emoji: "🌙",
         sealColor: "from-[#D4A373] to-[#A47148]",
-        greeting: "Stop sebentar, lihat sini ya...",
+        greeting: "Stop sebentar, lihat sini ya sayangku...",
         message: [
-          "Hei, aku mau tegasin sekali lagi: di hatiku cuma ada kamu. Nggak usah bikin skenario macam-macam yang belum tentu kejadian ya. Aku sayang banget sama kamu, bahkan sama sifat clingy kamu yang tiap sebentar nanyain aku lagi apa.",
-          "Sekarang ikutin 3 langkah simpel ini bareng aku:"
+          "Sayang, aku mau kamu tahu aku akan selalu ada buat kamu. Aku akan selalu berdiri di depan kamu dalam kondisi apapun ituu. Aku yakin dan percaya kita bisa lewatin semuanya bersama ke depan sayang, APAPUN ITUU. Nggak usah pikirin skenario aneh-aneh yang belum tentu kejadian ya. Aku sayang banget sama kamu, aku gaakan biarin hal buruk terjadi sama kamu dan kita okayyy sayangg.",
+          "Sekarang coba kamu lakuin langkah ini tiap kamu overthinkingg:"
         ],
         groundingSteps: [
-          "Tarik napas pelan selama 4 detik lewat hidung...",
-          "Tahan 4 detik, bayangin aku lagi meluk kamu erat...",
+          "Tarik napas pelan selama 4 detik lewat hidungg...",
+          "Tahan 4 detik, bayangin aku lagi meluk kamu eratt...",
           "Hembuskan pelan selama 6 detik. Kamu aman, aku di sini."
         ],
-        mediaType: "image",
-        mediaUrl: "",       // <-- Taruh meme lucu pengalih perhatian di sini
-        mediaCaption: "[Taruh Meme Lucu Pengalih Perhatian di Sini]",
-        subCaption: "Biar isi kepalamu nggak terlalu serius terus 😆",
-        musicBtn: {
-          label: "Tenangin Pikiran Bareng 'If - Bread'",
-          url: SPOTIFY_IF_URL,
-          platform: "Spotify"
-        }
+        groundingNote: "kalau masih overthinking juga, aku merapat ke kamu dimanapun kamu berada sayangg.",
+        mediaType: "video",
+        mediaUrl: "assets/video1.mp4", // <-- Ganti dengan nama file video kamu di folder assets/
+        subCaption: "Inget bahwa kebahagiaan kita itu adalah kebersamaan kita sayang, jangan pernah berpikir untuk pergi dari aku okayy?"
       },
-      {
+     {
         id: "laugh",
         badge: "BUKA SAAT...",
-        title: "Kamu butuh ketawa ngakak",
+        title: "Kamu butuh ketawa",
         shortDesc: "Kumpulan foto/video aib & momen paling random kita.",
         emoji: "😂",
         sealColor: "from-[#F2B5A7] to-[#C97B84]",
-        greeting: "Waktunya lihat momen paling receh kita!",
+        greeting: "Waktunya lihat momen lucu kita!",
         message: [
-          "Biar mood kamu langsung balik ceria, ini beberapa bukti nyata betapa random dan lucunya kita kalau udah bareng. Geser atau klik tombol panah di bawah buat lihat semuanya ya!"
+          "Biar mood kamu langsung balik happy lagi, inget aja momen lucu kitaa ini pas lagi bareng. Geser atau klik tombol panah di bawah buat lihat semuanya ya!"
         ],
         gallery: [
           {
             type: "image",
-            url: "", // <-- Foto/meme lucu 1
-            caption: "[Foto Lucu #1: Muka konyol kita pas lagi jalan]"
+            url: "assets/lucu1.jpg",   // <-- Foto lucu 1
+            caption: "Pertama kali ketemu keluargaku"
           },
           {
             type: "image",
-            url: "", // <-- Foto/meme lucu 2
-            caption: "[Foto Lucu #2: Candid nggak siap yang paling kocak]"
+            url: "assets/lucu2.jpg",   // <-- Foto lucu 2
+            caption: "momen abis CDL"
           },
           {
             type: "video",
-            url: "", // <-- Video lucu 3
-            caption: "[Video Lucu #3: Momen ngakak yang nggak bakal lupa]"
+            url: "assets/lucu3.mp4",   // <-- Video lucu 1
+            caption: "aku terima kamu sayangg"
+          },
+          {
+            type: "video",
+            url: "assets/lucu4.mp4",   // <-- Video lucu 2
+            caption: "mahar ngerokokkk"
           }
         ]
       },
@@ -465,80 +396,142 @@
         id: "mad",
         badge: "BUKA SAAT...",
         title: "Kamu lagi ngambek / kesel sama aku",
-        shortDesc: "Kalau aku lagi nyebelin & bikin kamu cemberut.",
+        shortDesc: "Kalau aku lagi nyebelin (jujur sering sih)",
         emoji: "🥹",
         sealColor: "from-[#D98880] to-[#A95C66]",
         greeting: "Aku minta maaf ya, sayang...",
         message: [
-          "Jujur aku paling nggak bisa kalau kamu lagi diem atau ngambek sama aku. Rasanya hari aku langsung sepi banget. Maaf ya kalau tadi/hari ini aku ada salah kata, kurang peka, atau bikin kamu kesel.",
-          "Aku nggak pengen kita musuhan lama-lama. Jadi... maafin aku ya?"
+          "Jujur aku paling nggak bisa kalau kamu lagi diem atau ngambek sama aku. Aku sering gabisa berpikir tenang juga kadang kalau kamu lagi kesel sama aku. Karena setiap kamu ngambek/kesel sama aku, isi otak aku itu langsung takut untuk kehilangan kamu sayang.  Maaf yaa, kalau aku sering nyebelin dan buat kamu kesel.",
+          "Aku nggak pengen terjadi ngambek/kesel yang berkepanjangan sayangg. Janji akan maafin aku teruss ya?"
         ],
         apologyGame: true
       },
       {
         id: "sleep",
         badge: "BUKA SAAT...",
-        title: "Kamu susah tidur / butuh ditemenin",
-        shortDesc: "Surat pengantar tidur buat yang nggak bisa merem sendirian.",
+        title: "Kamu susah tidur",
+        shortDesc: "Surat pengantar tidur buat yang tidur harus dikelonin.",
         emoji: "😴",
         sealColor: "from-[#C89D7C] to-[#8D6245]",
-        greeting: "Selamat malam, kesayanganku...",
+        greeting: "Selamat malam, Mahar Cantikku Cintaku Sayangku Negeriku",
         message: [
-          "Tutup matamu pelan-pelan ya. Bayangin aku lagi di samping kamu sekarang, ngelus kepala kamu dengan lembut sambil bilang kalau semua akan baik-baik aja besok.",
+          "Tutup HP mu yang lagi main monopoli (judol) kamu itu sayang. Eh maksudnya tutup matamu pelan-pelan ya sayangkuu. Bayangin aku lagi di samping kamu sekarang, ngelus kepala kamu dengan lembut sambil bilang kalau semua akan baik-baik aja besok.",
           "Nggak usah dipikirin lagi hal-hal yang bikin gelisah hari ini. Istirahat yang cukup ya, besok kita ketemu lagi dengan hati yang lebih ringan."
         ],
-        voiceNote: {
-          title: "Voice Note Pengantar Tidur",
-          duration: "1:05",
-          audioUrl: "" // <-- Taruh link voice note pengantar tidur (.mp3/.m4a)
-        },
-        musicBtn: {
-          label: "Dengerin Lullaby Vibe: If - Bread",
-          url: YOUTUBE_IF_URL,
-          platform: "YouTube"
-        }
+        mediaType: "image",
+        mediaUrl: "assets/tidur.jpg",    // <-- Ganti dengan nama file foto kamu di folder assets/
+        subCaption: "Selamat tidur sayangku cintaku cantikkuuu🌙"
       },
       {
         id: "reasons",
         badge: "BUKA SAAT...",
-        title: "Butuh diingetin kenapa aku sayang banget sama kamu",
-        shortDesc: "10 alasan manis kenapa kamu selalu jadi nomor satu.",
+        title: "Bertanya tanya 'kamu udah ga sayang aku ya?'",
+        shortDesc: "Sedikit dari banyaknya alasan kenapaaku selalu sayang kamu.",
         emoji: "💖",
         sealColor: "from-[#F09EB0] to-[#C97B84]",
-        greeting: "Kalau kamu lagi lupa seberapa berharganya kamu...",
+        greeting: "AKU SAYANG KAMUUU",
         message: [
           "Klik tombol di bawah ini buat baca satu per satu alasan kenapa aku selalu jatuh cinta lagi sama kamu setiap hari."
         ],
         reasonsList: [
-          "1. Karena manjamu (clingy-mu) itu justru yang bikin aku merasa paling dibutuhin dan paling disayang.",
-          "2. Karena tiap kamu denger lagu 'If' dari Bread, aku langsung keinget senyum lembut kamu.",
-          "3. Karena tawa kamu adalah suara paling favorit aku di seluruh dunia.",
+          "1. Karena clingy kamu itu justru yang bikin aku merasa paling dibutuhin dan paling disayang.",
+          "2. Karena tiap kamu tatap aku, aku langsung ngerasa dicintain banget sama kamuu.",
+          "3. Karena tawa kamu adalah suara paling favorit aku di seluruh duniaa.",
           "4. Karena kamu selalu peduli sama hal-hal kecil tentang aku yang bahkan orang lain nggak sadar.",
-          "5. Karena saat kamu cerita panjang lebar tentang harimu, itu jadi bagian paling seru di hariku.",
+          "5. Karena saat kamu pegang dan elus badan aku, aku ngerasa disayangg.",
           "6. Karena di samping kamu, aku bisa jadi diriku sendiri tanpa harus jaim.",
-          "7. Karena wajah cemberut kamu waktu ngambek malah kelihatan super gemes.",
+          "7. Karena setiap kamu senyum, aku ngerasa punya pacar paling cantik seduniaa.",
           "8. Karena kamu selalu bikin tempat mana pun terasa kayak 'rumah' buat aku.",
-          "9. Karena kesetiaan dan rasa sayang kamu yang tulus banget.",
-          "10. Karena nggak ada orang lain yang bisa gantiin posisi kamu—kamu satu-satunya."
+          "9. Karena kejujuran kamu buat aku ngerasa amann.",
+          "10. Karena sampai kapanpun perasaan ku gaakan berubahh sayang."
         ]
       }
     ];
 
     /* =====================================================================
+       MUSIK LATAR (IF - BREAD) LOOP OTOMATIS
+       ===================================================================== */
+    const bgAudio = document.getElementById("bg-music");
+    let userPausedBg = false;
+    let wasPlayingBeforeMedia = false;
+
+    function updateBgMusicUI(isPlaying) {
+      const btn = document.getElementById("bg-music-btn");
+      const icon = document.getElementById("bg-music-icon");
+      const status = document.getElementById("bg-music-status");
+      if (!btn || !icon || !status) return;
+
+      if (isPlaying) {
+        icon.textContent = "⏸";
+        btn.classList.add("spin-slow");
+        status.textContent = "Now Playing Your Favorite Song 💕";
+      } else {
+        icon.textContent = "▶";
+        btn.classList.remove("spin-slow");
+      }
+    }
+
+    function playBgMusic() {
+      if (!bgAudio) return;
+      bgAudio.volume = 0.65; // Volume nyaman (65%)
+      bgAudio.play().then(() => {
+        updateBgMusicUI(true);
+      }).catch(() => {
+        // Browser memblokir autoplay sebelum interaksi pertama
+        updateBgMusicUI(false);
+        const status = document.getElementById("bg-music-status");
+      });
+    }
+
+    function toggleBgMusic() {
+      if (!bgAudio) return;
+      if (bgAudio.paused) {
+        userPausedBg = false;
+        playBgMusic();
+      } else {
+        userPausedBg = true;
+        bgAudio.pause();
+        updateBgMusicUI(false);
+      }
+    }
+
+    function pauseBgForMedia() {
+      if (bgAudio && !bgAudio.paused) {
+        wasPlayingBeforeMedia = true;
+        bgAudio.pause();
+        updateBgMusicUI(false);
+      }
+    }
+
+    function resumeBgAfterMedia() {
+      if (wasPlayingBeforeMedia && !userPausedBg) {
+        wasPlayingBeforeMedia = false;
+        playBgMusic();
+      }
+    }
+
+    // Coba putar saat halaman selesai dimuat, dan putar otomatis saat interaksi pertama
+    function setupAutoPlay() {
+      playBgMusic();
+      const startOnFirstTap = () => {
+        if (!userPausedBg && bgAudio.paused) {
+          playBgMusic();
+        }
+        document.removeEventListener("click", startOnFirstTap);
+        document.removeEventListener("touchstart", startOnFirstTap);
+      };
+      document.addEventListener("click", startOnFirstTap);
+      document.addEventListener("touchstart", startOnFirstTap);
+    }
+
+    /* =====================================================================
        STATE APLIKASI
        ===================================================================== */
-    let editMode = false;
     let activeCardId = null;
     let hugCount = 0;
     let galleryIndex = 0;
     let reasonIndex = 0;
     let currentAudioObj = null;
-    let ambientPlaying = false;
-    let ambientInterval = null;
-    let ambientSynth = null;
-
-    // Menyimpan file upload sementara (blob URL) selama Mode Edit digunakan
-    const pendingUploadTarget = { cardId: null, kind: null, galleryIdx: null };
 
     /* =====================================================================
        INISIALISASI PARTIKEL HATI & KELOPAK
@@ -577,7 +570,6 @@
 
         cardEl.innerHTML = `
           <div>
-            <!-- Baris Atas: Washi Badge & Segel -->
             <div class="flex items-start justify-between gap-3 mb-4">
               <span class="px-3 py-1 rounded-full bg-blush/35 border border-rose/25 text-roseDark text-[10px] font-bold tracking-widest uppercase">
                 ${card.badge}
@@ -587,7 +579,6 @@
               </span>
             </div>
 
-            <!-- Judul Kartu -->
             <h3 class="font-serif text-xl sm:text-[22px] font-bold text-cocoa leading-snug">
               ${card.title}
             </h3>
@@ -596,94 +587,14 @@
             </p>
           </div>
 
-          <!-- Footer Kartu -->
           <div class="mt-5 pt-3 border-t border-dashed border-gold/40 flex items-center justify-between text-xs font-bold text-roseDark">
             <span>Klik untuk membuka surat</span>
-            <span class="text-base transition-transform group-hover:translate-x-1">→</span>
+            <span class="text-base">→</span>
           </div>
         `;
         grid.appendChild(cardEl);
       });
     }
-
-    /* =====================================================================
-       TOGGLE MODE EDIT & UPLOAD LOKAL
-       ===================================================================== */
-    function toggleEditMode() {
-      editMode = !editMode;
-      const dot = document.getElementById("edit-mode-dot");
-      const label = document.getElementById("edit-mode-label");
-      const banner = document.getElementById("edit-mode-banner");
-
-      if (editMode) {
-        dot.classList.remove("bg-gray-300");
-        dot.classList.add("bg-emerald-500", "animate-pulse");
-        label.textContent = "Mode Edit: ON";
-        banner.classList.remove("hidden");
-        showToast("Mode Edit aktif! Buka kartu untuk ganti foto/video/VN.");
-      } else {
-        dot.classList.remove("bg-emerald-500", "animate-pulse");
-        dot.classList.add("bg-gray-300");
-        label.textContent = "Mode Edit";
-        banner.classList.add("hidden");
-      }
-
-      if (activeCardId) {
-        renderModalContent(activeCardId);
-      }
-    }
-
-    function triggerMediaUpload(cardId, kind, galleryIdx = null) {
-      pendingUploadTarget.cardId = cardId;
-      pendingUploadTarget.kind = kind;
-      pendingUploadTarget.galleryIdx = galleryIdx;
-
-      if (kind === "audio") {
-        const input = document.getElementById("hidden-audio-input");
-        input.value = "";
-        input.click();
-      } else {
-        const input = document.getElementById("hidden-media-input");
-        input.value = "";
-        input.click();
-      }
-    }
-
-    document.getElementById("hidden-media-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file || !pendingUploadTarget.cardId) return;
-
-      const objectUrl = URL.createObjectURL(file);
-      const isVideo = file.type.startsWith("video/");
-      const card = CARDS_DATA.find(c => c.id === pendingUploadTarget.cardId);
-      if (!card) return;
-
-      if (pendingUploadTarget.galleryIdx !== null && card.gallery) {
-        card.gallery[pendingUploadTarget.galleryIdx].url = objectUrl;
-        card.gallery[pendingUploadTarget.galleryIdx].type = isVideo ? "video" : "image";
-        showToast("Foto/Video galeri berhasil dimuat!");
-      } else {
-        card.mediaUrl = objectUrl;
-        card.mediaType = isVideo ? "video" : "image";
-        showToast("Foto/Video berhasil dipasang!");
-      }
-
-      renderModalContent(card.id);
-    });
-
-    document.getElementById("hidden-audio-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file || !pendingUploadTarget.cardId) return;
-
-      const objectUrl = URL.createObjectURL(file);
-      const card = CARDS_DATA.find(c => c.id === pendingUploadTarget.cardId);
-      if (!card || !card.voiceNote) return;
-
-      card.voiceNote.audioUrl = objectUrl;
-      card.voiceNote.title = file.name.replace(/\.[^/.]+$/, "");
-      showToast("Voice note berhasil dimuat!");
-      renderModalContent(card.id);
-    });
 
     /* =====================================================================
        MODAL POPUP
@@ -700,6 +611,7 @@
 
     function closeModal() {
       stopVoiceNote();
+      resumeBgAfterMedia();
       activeCardId = null;
       const modal = document.getElementById("letter-modal");
       modal.classList.add("hidden");
@@ -713,35 +625,12 @@
       }
     }
 
-    /* Helper Render Placeholder Polaroid SVG / CSS */
-    function buildMediaBlock(type, url, caption, subCaption, cardId, galleryIdx = null) {
-      const editBtn = editMode
-        ? `<button onclick="triggerMediaUpload('${cardId}', 'media', ${galleryIdx === null ? 'null' : galleryIdx})"
-             class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 border border-gold/60 text-cocoa text-xs font-bold transition-colors">
-             + Ganti Foto / Video
-           </button>`
-        : "";
+    function buildMediaBlock(type, url, subCaption) {
+      if (!url) return "";
 
-      let innerMedia = "";
-      if (url) {
-        if (type === "video") {
-          innerMedia = `
-            <video src="${url}" controls playsinline class="w-full max-h-[300px] rounded-lg object-cover bg-cocoa/10"></video>
-          `;
-        } else {
-          innerMedia = `
-            <img src="${url}" alt="${caption}" class="w-full max-h-[320px] rounded-lg object-cover" />
-          `;
-        }
-      } else {
-        innerMedia = `
-          <div class="w-full aspect-[4/3] rounded-lg bg-gradient-to-br from-cream via-blush/25 to-cream border-2 border-dashed border-gold/50 flex flex-col items-center justify-center p-5 text-center">
-            <div class="text-4xl mb-2 opacity-80">${type === "video" ? "🎬" : "📸"}</div>
-            <p class="font-bold text-cocoa/80 text-sm">${caption}</p>
-            <p class="text-[11px] text-cocoa/55 mt-1">Aktifkan <b>Mode Edit</b> di pojok kanan atas untuk langsung coba upload!</p>
-          </div>
-        `;
-      }
+      const innerMedia = type === "video"
+        ? `<video src="${url}" controls playsinline onplay="pauseBgForMedia()" onpause="resumeBgAfterMedia()" onended="resumeBgAfterMedia()" class="w-full max-h-[320px] rounded-lg object-cover bg-cocoa/10"></video>`
+        : `<img src="${url}" alt="${subCaption || 'Foto kita'}" class="w-full max-h-[340px] rounded-lg object-cover" />`;
 
       return `
         <div class="relative max-w-md mx-auto pt-3">
@@ -749,21 +638,14 @@
           <div class="polaroid text-center">
             ${innerMedia}
             ${subCaption ? `<p class="mt-3 font-script text-xl text-cocoa/85">${subCaption}</p>` : ""}
-            ${editBtn}
           </div>
         </div>
       `;
     }
 
-    /* Helper Render Voice Note Player */
     function buildVoiceNoteBlock(card) {
       const vn = card.voiceNote;
-      const editBtn = editMode
-        ? `<button onclick="triggerMediaUpload('${card.id}', 'audio')"
-             class="ml-2 px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-gold/60 text-cocoa text-[11px] font-bold">
-             + Ganti VN
-           </button>`
-        : "";
+      if (!vn || !vn.audioUrl) return "";
 
       const bars = Array.from({ length: 18 }, (_, i) => {
         const h = 25 + ((i * 19) % 65);
@@ -776,10 +658,7 @@
             <span class="text-xs font-bold text-roseDark flex items-center gap-1.5">
               🎙️ ${vn.title}
             </span>
-            <div class="flex items-center">
-              <span class="text-[11px] font-semibold text-cocoa/60">${vn.audioUrl ? "Siap diputar" : vn.duration}</span>
-              ${editBtn}
-            </div>
+            <span class="text-[11px] font-semibold text-cocoa/60">${vn.duration || ""}</span>
           </div>
 
           <div class="flex items-center gap-3">
@@ -791,9 +670,7 @@
               ${bars}
             </div>
           </div>
-          <p id="vn-helper" class="mt-2 text-[11px] text-cocoa/60">
-            ${vn.audioUrl ? "Tekan tombol play untuk dengerin suaraku 💕" : "Placeholder voice note — upload file .mp3/.m4a lewat Mode Edit atau isi audioUrl di kode."}
-          </p>
+          <p class="mt-2 text-[11px] text-cocoa/60">Tekan tombol play untuk dengerin suaraku 💕</p>
         </div>
       `;
     }
@@ -814,7 +691,6 @@
         </div>
       `;
 
-      // Langkah Grounding (Overthinking)
       if (card.groundingSteps) {
         html += `
           <div class="rounded-2xl bg-cream border border-gold/30 p-4 space-y-2.5">
@@ -825,34 +701,43 @@
               </div>
             `).join("")}
           </div>
-        `;
-      }
-
-      // Media Tunggal (Foto/Video)
-      if (card.mediaType) {
-        html += buildMediaBlock(card.mediaType, card.mediaUrl, card.mediaCaption, card.subCaption, card.id);
-      }
-
-      // Mini Gallery / Carousel (Kartu Ketawa)
-      if (card.gallery) {
-        const item = card.gallery[galleryIndex];
-        html += `
-          <div class="space-y-3">
-            ${buildMediaBlock(item.type, item.url, item.caption, `${galleryIndex + 1} / ${card.gallery.length}`, card.id, galleryIndex)}
-            <div class="flex items-center justify-center gap-3">
-              <button onclick="changeGallery(-1)" class="px-4 py-2 rounded-full bg-white border border-gold/40 text-cocoa text-xs font-bold hover:bg-blush/30 transition-colors">← Sebelumnya</button>
-              <button onclick="changeGallery(1)" class="px-4 py-2 rounded-full bg-white border border-gold/40 text-cocoa text-xs font-bold hover:bg-blush/30 transition-colors">Selanjutnya →</button>
+          ${card.groundingNote ? `
+            <div class="rounded-2xl bg-blush/35 border border-rose/40 px-4 py-3.5 text-center shadow-sm">
+              <p class="text-sm sm:text-base font-bold text-roseDark leading-relaxed">
+                ${card.groundingNote}
+              </p>
             </div>
-          </div>
+          ` : ""}
         `;
       }
 
-      // Voice Note
-      if (card.voiceNote) {
+      if (card.mediaUrl) {
+        html += buildMediaBlock(card.mediaType, card.mediaUrl, card.subCaption);
+      }
+
+      if (card.gallery) {
+        const filledGallery = card.gallery.filter(item => item.url && item.url.trim() !== "");
+        if (filledGallery.length > 0) {
+          const safeIdx = galleryIndex % filledGallery.length;
+          const item = filledGallery[safeIdx];
+          html += `
+            <div class="space-y-3">
+              ${buildMediaBlock(item.type, item.url, item.caption || `${safeIdx + 1} / ${filledGallery.length}`)}
+              ${filledGallery.length > 1 ? `
+                <div class="flex items-center justify-center gap-3">
+                  <button onclick="changeGallery(-1)" class="px-4 py-2 rounded-full bg-white border border-gold/40 text-cocoa text-xs font-bold hover:bg-blush/30 transition-colors">← Sebelumnya</button>
+                  <button onclick="changeGallery(1)" class="px-4 py-2 rounded-full bg-white border border-gold/40 text-cocoa text-xs font-bold hover:bg-blush/30 transition-colors">Selanjutnya →</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }
+      }
+
+      if (card.voiceNote && card.voiceNote.audioUrl) {
         html += buildVoiceNoteBlock(card);
       }
 
-      // Tombol Peluk Virtual (Kartu Kangen)
       if (card.hugCounter) {
         html += `
           <div class="rounded-2xl bg-gradient-to-br from-blush/30 to-cream border border-rose/30 p-5 text-center space-y-3">
@@ -865,7 +750,6 @@
         `;
       }
 
-      // Mini-game Tombol "Nggak!" Kabur (Kartu Ngambek)
       if (card.apologyGame) {
         html += `
           <div id="apology-arena" class="relative rounded-2xl bg-gradient-to-br from-cream to-blush/25 border border-gold/40 p-6 text-center min-h-[170px] flex flex-col items-center justify-center overflow-hidden">
@@ -884,7 +768,6 @@
         `;
       }
 
-      // 10 Alasan Sayang (Kartu Reasons)
       if (card.reasonsList) {
         html += `
           <div class="rounded-2xl bg-gradient-to-br from-paper to-blush/30 border-2 border-gold/35 p-6 text-center space-y-4 shadow-inner">
@@ -901,7 +784,6 @@
         `;
       }
 
-      // Tombol Lagu Favorit (If - Bread)
       if (card.musicBtn) {
         html += `
           <div class="pt-1 text-center">
@@ -924,7 +806,9 @@
     function changeGallery(delta) {
       const card = CARDS_DATA.find(c => c.id === activeCardId);
       if (!card || !card.gallery) return;
-      galleryIndex = (galleryIndex + delta + card.gallery.length) % card.gallery.length;
+      const filledGallery = card.gallery.filter(item => item.url && item.url.trim() !== "");
+      if (filledGallery.length === 0) return;
+      galleryIndex = (galleryIndex + delta + filledGallery.length) % filledGallery.length;
       renderModalContent(card.id);
     }
 
@@ -969,7 +853,6 @@
       burstHearts(e.clientX, e.clientY, 22);
     }
 
-    /* Efek Ledakan Hati */
     function burstHearts(x, y, count = 14) {
       const emojis = ["❤️", "💕", "💖", "💗", "🫂"];
       for (let i = 0; i < count; i++) {
@@ -988,42 +871,31 @@
       }
     }
 
-    /* Voice Note Player */
     function toggleVoiceNote(cardId) {
       const card = CARDS_DATA.find(c => c.id === cardId);
-      if (!card || !card.voiceNote) return;
+      if (!card || !card.voiceNote || !card.voiceNote.audioUrl) return;
 
       const btn = document.getElementById("vn-play-btn");
       const wave = document.getElementById("vn-waveform");
-      const helper = document.getElementById("vn-helper");
-
-      // Jika belum ada file audio asli, mainkan animasi simulasi
-      if (!card.voiceNote.audioUrl) {
-        const isPlaying = wave.classList.contains("playing");
-        if (isPlaying) {
-          stopVoiceNote();
-        } else {
-          wave.classList.add("playing");
-          btn.textContent = "⏸";
-          if (helper) helper.textContent = "Simulasi voice note berjalan. Upload file .mp3/.m4a asli lewat Mode Edit!";
-        }
-        return;
-      }
 
       if (currentAudioObj && !currentAudioObj.paused) {
         stopVoiceNote();
+        resumeBgAfterMedia();
         return;
       }
 
+      pauseBgForMedia();
       currentAudioObj = new Audio(card.voiceNote.audioUrl);
       currentAudioObj.play().catch(() => {
         showToast("Tidak bisa memutar audio ini.");
+        resumeBgAfterMedia();
       });
       wave.classList.add("playing");
       btn.textContent = "⏸";
 
       currentAudioObj.onended = () => {
         stopVoiceNote();
+        resumeBgAfterMedia();
       };
     }
 
@@ -1038,57 +910,6 @@
       if (wave) wave.classList.remove("playing");
     }
 
-    /* =====================================================================
-       AMBIENT CHIME LEMBUT (Tone.js) — Tanpa File Audio Eksternal
-       ===================================================================== */
-    async function toggleAmbientMusic() {
-      const icon = document.getElementById("ambient-icon");
-      const status = document.getElementById("ambient-status");
-
-      if (ambientPlaying) {
-        ambientPlaying = false;
-        clearInterval(ambientInterval);
-        ambientInterval = null;
-        icon.textContent = "🎵";
-        status.textContent = "Lagu favorit kamu • Ketuk ikon untuk alunan lembut";
-        return;
-      }
-
-      try {
-        await Tone.start();
-        if (!ambientSynth) {
-          ambientSynth = new Tone.PolySynth(Tone.Synth, {
-            oscillator: { type: "sine" },
-            envelope: { attack: 0.6, decay: 1.2, sustain: 0.3, release: 2.8 }
-          }).toDestination();
-          ambientSynth.volume.value = -16;
-        }
-
-        const chords = [
-          ["F4", "A4", "C5"],
-          ["E4", "G4", "B4"],
-          ["D4", "F4", "A4"],
-          ["C4", "E4", "G4"]
-        ];
-        let step = 0;
-
-        ambientPlaying = true;
-        icon.textContent = "⏸";
-        status.textContent = "Alunan lembut aktif • Untuk dengar lagu asli, klik Spotify/YouTube";
-
-        const playChord = () => {
-          if (!ambientPlaying) return;
-          ambientSynth.triggerAttackRelease(chords[step % chords.length], "2n");
-          step++;
-        };
-        playChord();
-        ambientInterval = setInterval(playChord, 2800);
-      } catch (err) {
-        showToast("Tekan Spotify/YouTube untuk memutar lagu If - Bread.");
-      }
-    }
-
-    /* Toast Helper */
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -1100,15 +921,14 @@
       }, 2800);
     }
 
-    /* Tutup modal dengan tombol Escape */
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && activeCardId) closeModal();
     });
 
-    /* Start */
     window.onload = () => {
       initParticles();
       renderCardsGrid();
+      setupAutoPlay();
     };
   </script>
 </body>
